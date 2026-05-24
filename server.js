@@ -14,7 +14,17 @@ const PORT = process.env.PORT || 3000;
 app.get("/", (req, res) => {
   res.send("RP backend is running");
 });
-
+app.get("/debug-key", (req, res) => {
+  res.json({
+    hasKey: !!process.env.GROQ_API_KEY,
+    keyStart: process.env.GROQ_API_KEY
+      ? process.env.GROQ_API_KEY.slice(0, 4)
+      : "missing",
+    keyLength: process.env.GROQ_API_KEY
+      ? process.env.GROQ_API_KEY.length
+      : 0,
+  });
+});
 app.post("/chat", async (req, res) => {
   try {
     const { message, character, persona, memory, chatHistory } = req.body;
